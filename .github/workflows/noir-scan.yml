@@ -1,3 +1,4 @@
+
 name: Noir API Security Scan
 
 on:
@@ -20,7 +21,17 @@ jobs:
         with:
           base_path: '.'
           format: 'json'
+          output_file: 'noir-results.json'
 
       - name: Display scan results
         run: |
           echo '${{ steps.noir.outputs.endpoints }}' | jq .
+          echo "Total endpoints:"
+          echo '${{ steps.noir.outputs.endpoints }}' | jq '.endpoints | length'
+
+      - name: Upload API scan results
+        uses: actions/upload-artifact@v4
+        with:
+          name: noir-api-results
+          path: noir-results.json
+          retention-days: 30
