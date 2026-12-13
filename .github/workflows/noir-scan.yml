@@ -1,0 +1,26 @@
+name: Noir API Security Scan
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  noir-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Run Noir Scanner
+        id: noir
+        uses: owasp-noir/noir@main
+        with:
+          base_path: '.'
+          format: 'json'
+
+      - name: Display scan results
+        run: |
+          echo '${{ steps.noir.outputs.endpoints }}' | jq .
